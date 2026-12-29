@@ -32,7 +32,7 @@ jobs:
           workspaces: rust-core -> target
 
       - name: Install cargo-ndk (prebuilt)
-        uses: taiki-e/install-action@cargo-ndk
+        run: cargo install cargo-ndk
 
       - name: Resolve Android NDK path
         run: |
