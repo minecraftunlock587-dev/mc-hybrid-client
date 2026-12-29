@@ -64,8 +64,8 @@ pub extern "system" fn Java_com_mchybrid_client_NativeBridge_nativeCreate(
 
     let native_window = unsafe {
         ndk_sys::ANativeWindow_fromSurface(
-            env.get_raw() as *mut ndk_sys::JNIEnv,
-            surface.as_raw() as ndk_sys::jobject,
+            env.get_raw() as *mut _,
+        surface.as_raw() as _,
         )
     };
     if native_window.is_null() {
