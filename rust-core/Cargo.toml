@@ -1,0 +1,27 @@
+[package]
+name = "mc_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "mc_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+wgpu = "=23.0.1"
+raw-window-handle = "=0.6.2"
+jni = "=0.21.1"
+ndk-sys = "=0.6.0"
+glam = "=0.29.2"
+bytemuck = { version = "=1.19.0", features = ["derive"] }
+pollster = "=0.4.0"
+rayon = "=1.10.2"
+log = "=0.4.22"
+android_logger = "=0.14.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
